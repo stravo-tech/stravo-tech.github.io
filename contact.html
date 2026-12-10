@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact — Stravo</title>
-  <meta name="description" content="Contact Stravo engineering for enterprise procurement, security questionnaires, and MarkVault product support.">
+  <meta name="description" content="Contact Stravo for technical advisory, custom software delivery, commercial licensing, and business partnerships.">
   <meta name="theme-color" content="#f7f7f2">
   <link rel="canonical" href="https://stravo.dev/contact">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
@@ -15,8 +15,8 @@
   <header class="site-header wrap">
     <a class="wordmark" href="./" aria-label="Stravo home"><span class="brand-mark" aria-hidden="true"></span>Stravo</a>
     <nav aria-label="Main navigation">
+      <a href="./#work">Work</a>
       <a href="./#products">Products</a>
-      <a href="./security.html">Security</a>
       <a href="./about.html">About</a>
       <a href="./contact.html" class="active" aria-current="page">Contact</a>
     </nav>
@@ -25,66 +25,66 @@
   <main id="main" class="wrap">
     <section class="page-hero" aria-labelledby="page-title">
       <p class="page-kicker">Contact Stravo</p>
-      <h1 id="page-title">Direct engineering <span>support &amp; sales.</span></h1>
+      <h1 id="page-title">Start a <span>conversation.</span></h1>
       <p class="page-lead">
-        Reach our team for Atlassian Cloud procurement, security reviews, or technical support.
-        Every inquiry is answered directly by engineering within one business day.
+        Reach out regarding technical advisory, custom engineering delivery, commercial product
+        licensing, or partnerships.
       </p>
     </section>
 
     <section class="band" aria-labelledby="composer-title">
-      <h2 id="composer-title">Send an inquiry</h2>
+      <h2 id="composer-title">Business inquiry</h2>
       <div class="inquiry-grid">
         <form id="inquiry-form" class="inquiry-form" novalidate>
           <div class="field">
             <label for="inq-topic">Topic</label>
             <select id="inq-topic" name="topic">
-              <option value="Enterprise Procurement & Licensing">Enterprise Procurement &amp; Licensing</option>
-              <option value="Security Review (CAIQ / SIG / DPA)">Security Review (CAIQ / SIG / DPA)</option>
-              <option value="MarkVault Technical Support">MarkVault Technical Support</option>
-              <option value="General Inquiry">General Inquiry</option>
+              <option value="Technical Advisory & Architecture">Technical Advisory &amp; Architecture</option>
+              <option value="Custom Engineering & Delivery">Custom Engineering &amp; Delivery</option>
+              <option value="Product Licensing & Commercial">Product Licensing &amp; Commercial</option>
+              <option value="Partnership & General Business">Partnership &amp; General Business</option>
             </select>
           </div>
           <div class="field">
-            <label for="inq-org">Company / Atlassian Cloud Site (optional)</label>
-            <input id="inq-org" name="org" type="text" placeholder="e.g. acme.atlassian.net">
+            <label for="inq-org">Organization (optional)</label>
+            <input id="inq-org" name="org" type="text" placeholder="Company or team name">
           </div>
           <div class="field">
-            <label for="inq-msg">Message</label>
-            <textarea id="inq-msg" name="message" rows="4" placeholder="Tell us about your team size, security requirements, or question..."></textarea>
+            <label for="inq-msg">Brief</label>
+            <textarea id="inq-msg" name="message" rows="4" placeholder="Share a brief overview of your project, timeline, or inquiry..."></textarea>
           </div>
           <div class="form-actions">
             <button type="submit" class="primary-link">Open in email client <span aria-hidden="true">↗</span></button>
-            <button type="button" id="copy-inquiry-btn" class="copy-btn">Copy formatted message</button>
+            <button type="button" id="copy-inquiry-btn" class="copy-btn">Copy formatted brief</button>
           </div>
           <p id="inquiry-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
 
         <aside class="contact-side">
           <div class="side-block">
-            <h3>Direct address</h3>
-            <p>Prefer your own email client or ticketing tool? Copy our support address directly.</p>
+            <h3>Business email</h3>
+            <p>For direct commercial, advisory, or partnership correspondence:</p>
             <div class="contact-address">
-              <span id="contact-email">support@stravo.dev</span>
+              <span id="contact-email">contact@stravo.dev</span>
               <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
             </div>
           </div>
 
           <div class="side-block">
-            <h3>Response SLA</h3>
+            <h3>Engagement areas</h3>
             <ul class="sla-list">
-              <li><span>P1 · Blocker / Security</span><strong>&le; 4 business hours</strong></li>
-              <li><span>P2 · Product Support</span><strong>&le; 1 business day</strong></li>
-              <li><span>P3 · Procurement / General</span><strong>&le; 2 business days</strong></li>
+              <li><span>Advisory</span><strong>Architecture &amp; Strategy</strong></li>
+              <li><span>Delivery</span><strong>Custom B2B Engineering</strong></li>
+              <li><span>Products</span><strong>Commercial Licensing</strong></li>
             </ul>
           </div>
 
           <div class="side-block">
-            <h3>Self-service docs</h3>
-            <p>Looking for Quick Start guides, troubleshooting FAQs, or permission scopes?</p>
+            <h3>Product support</h3>
+            <p>Looking for MarkVault technical documentation, troubleshooting, or product privacy details?</p>
             <div class="product-links">
-              <a class="text-link" href="https://markvault.stravo.dev/support" target="_blank" rel="noopener">MarkVault Docs <span aria-hidden="true">↗</span></a>
-              <a class="text-link" href="./security.html">Trust Center <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="https://markvault.stravo.dev/support" target="_blank" rel="noopener">MarkVault Support <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://markvault.stravo.dev/privacy" target="_blank" rel="noopener">MarkVault Privacy <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </aside>
@@ -98,9 +98,8 @@
       <span class="footer-copy">&copy; 2026 Stravo</span>
     </div>
     <div class="footer-links">
+      <a href="./#work">Work</a>
       <a href="./#products">Products</a>
-      <a href="https://markvault.stravo.dev/" target="_blank" rel="noopener">MarkVault</a>
-      <a href="./security.html">Security</a>
       <a href="./about.html">About</a>
       <a href="./contact.html">Contact</a>
     </div>
@@ -108,7 +107,7 @@
 
   <script>
     (function () {
-      var EMAIL = "support@stravo.dev";
+      var EMAIL = "contact@stravo.dev";
       var form = document.getElementById("inquiry-form");
       var topicEl = document.getElementById("inq-topic");
       var orgEl = document.getElementById("inq-org");
@@ -118,15 +117,15 @@
       var copyEmailBtn = document.getElementById("copy-email-btn");
 
       function buildPayload() {
-        var topic = topicEl ? topicEl.value : "General Inquiry";
+        var topic = topicEl ? topicEl.value : "Business Inquiry";
         var org = orgEl ? orgEl.value.trim() : "";
         var msg = msgEl ? msgEl.value.trim() : "";
         var subject = "[Stravo] " + topic;
         var lines = [];
-        if (org) lines.push("Organization / Site: " + org);
+        if (org) lines.push("Organization: " + org);
         lines.push("Topic: " + topic);
         lines.push("");
-        lines.push(msg || "(Add details here)");
+        lines.push(msg || "(Add brief details here)");
         return { subject: subject, body: lines.join("\n") };
       }
 
@@ -161,7 +160,7 @@
         copyMsgBtn.addEventListener("click", function () {
           var p = buildPayload();
           var full = "To: " + EMAIL + "\nSubject: " + p.subject + "\n\n" + p.body;
-          copyText(full, copyMsgBtn, "Copy formatted message", "Copied formatted inquiry for " + EMAIL + ".");
+          copyText(full, copyMsgBtn, "Copy formatted brief", "Copied formatted brief for " + EMAIL + ".");
         });
       }
 
