@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f7f2;
+  --ink: #1a1d28;
+  --muted: #505567;
+  --line: #dbddd7;
+  --blue: #182dd5;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a { color: inherit; text-underline-offset: .24em; }
+
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+
+.wrap {
+  width: min(100% - 8rem, 86rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1;
+  padding: .75rem 1rem;
+  color: white;
+  background: var(--blue);
+}
+
+.skip-link:not(:focus) { clip-path: inset(50%); }
+
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.site-header {
+  min-height: 5.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: .65rem;
+  font-size: 1.65rem;
+  line-height: 1;
+  font-weight: 720;
+  letter-spacing: -.07em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 1.16rem;
+  height: 1.12rem;
+  background: var(--blue);
+  clip-path: polygon(24% 0, 100% 0, 76% 44%, 26% 44%, 0 100%, 76% 100%, 100% 55%, 49% 55%, 24% 100%, 0 100%, 24% 44%, 0 44%);
+}
+
+.site-header nav { display: flex; gap: clamp(1rem, 3vw, 2.75rem); }
+
+.site-header nav a, .site-footer a {
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav a:hover, .site-footer a:hover { text-decoration: underline; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-copy { padding-block: 2rem; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 6.35rem);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+
+h1 span { color: var(--blue); }
+
+.hero-intro {
+  max-width: 26rem;
+  margin: 1.8rem 0 1.9rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.55rem;
+  min-height: 3rem;
+  padding: .6rem 1.05rem;
+  border: 1px solid var(--blue);
+  color: white;
+  background: var(--blue);
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primary-link:hover { color: var(--blue); background: transparent; }
+
+.hero-art {
+  aspect-ratio: 1;
+  margin: 0;
+  background: #172dbb;
+  overflow: hidden;
+}
+
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.approach {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.approach h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+}
+
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+
+.principles h3 {
+  margin: 0 0 .6rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.principles p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+
+.site-footer {
+  min-height: 6rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer .wordmark { font-size: 1.24rem; }
+.site-footer .brand-mark { scale: .8; }
+
+@media (max-width: 64rem) {
+  .wrap { width: calc(100% - 4rem); }
+  .hero { gap: 2rem; }
+  .approach { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 48rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .site-header { min-height: 4.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding-block: 1rem 0; }
+  h1 { font-size: clamp(2.65rem, 9.4vw, 4.5rem); }
+  .hero-intro { margin-block: 1.3rem; }
+  .principles { gap: 1.25rem; }
+}
+
+@media (max-width: 34rem) {
+  .principles { grid-template-columns: 1fr; gap: 1.5rem; }
+  .site-footer { min-height: 5rem; }
+}
