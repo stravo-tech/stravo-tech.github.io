@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Stravo</title>
+  <meta name="description" content="Contact Stravo engineering for enterprise procurement, security questionnaires, and MarkVault product support.">
+  <meta name="theme-color" content="#f7f7f2">
+  <link rel="canonical" href="https://stravo.dev/contact">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="./" aria-label="Stravo home"><span class="brand-mark" aria-hidden="true"></span>Stravo</a>
+    <nav aria-label="Main navigation">
+      <a href="./#products">Products</a>
+      <a href="./security.html">Security</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="page-hero" aria-labelledby="page-title">
+      <p class="page-kicker">Contact Stravo</p>
+      <h1 id="page-title">Direct engineering <span>support &amp; sales.</span></h1>
+      <p class="page-lead">
+        Reach our team for Atlassian Cloud procurement, security reviews, or technical support.
+        Every inquiry is answered directly by engineering within one business day.
+      </p>
+    </section>
+
+    <section class="band" aria-labelledby="composer-title">
+      <h2 id="composer-title">Send an inquiry</h2>
+      <div class="inquiry-grid">
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <div class="field">
+            <label for="inq-topic">Topic</label>
+            <select id="inq-topic" name="topic">
+              <option value="Enterprise Procurement & Licensing">Enterprise Procurement &amp; Licensing</option>
+              <option value="Security Review (CAIQ / SIG / DPA)">Security Review (CAIQ / SIG / DPA)</option>
+              <option value="MarkVault Technical Support">MarkVault Technical Support</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inq-org">Company / Atlassian Cloud Site (optional)</label>
+            <input id="inq-org" name="org" type="text" placeholder="e.g. acme.atlassian.net">
+          </div>
+          <div class="field">
+            <label for="inq-msg">Message</label>
+            <textarea id="inq-msg" name="message" rows="4" placeholder="Tell us about your team size, security requirements, or question..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary-link">Open in email client <span aria-hidden="true">↗</span></button>
+            <button type="button" id="copy-inquiry-btn" class="copy-btn">Copy formatted message</button>
+          </div>
+          <p id="inquiry-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-side">
+          <div class="side-block">
+            <h3>Direct address</h3>
+            <p>Prefer your own email client or ticketing tool? Copy our support address directly.</p>
+            <div class="contact-address">
+              <span id="contact-email">support@stravo.dev</span>
+              <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="side-block">
+            <h3>Response SLA</h3>
+            <ul class="sla-list">
+              <li><span>P1 · Blocker / Security</span><strong>&le; 4 business hours</strong></li>
+              <li><span>P2 · Product Support</span><strong>&le; 1 business day</strong></li>
+              <li><span>P3 · Procurement / General</span><strong>&le; 2 business days</strong></li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <h3>Self-service docs</h3>
+            <p>Looking for Quick Start guides, troubleshooting FAQs, or permission scopes?</p>
+            <div class="product-links">
+              <a class="text-link" href="https://markvault.stravo.dev/support" target="_blank" rel="noopener">MarkVault Docs <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="./security.html">Trust Center <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <div class="footer-brand">
+      <span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Stravo</span>
+      <span class="footer-copy">&copy; 2026 Stravo</span>
+    </div>
+    <div class="footer-links">
+      <a href="./#products">Products</a>
+      <a href="https://markvault.stravo.dev/" target="_blank" rel="noopener">MarkVault</a>
+      <a href="./security.html">Security</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EMAIL = "support@stravo.dev";
+      var form = document.getElementById("inquiry-form");
+      var topicEl = document.getElementById("inq-topic");
+      var orgEl = document.getElementById("inq-org");
+      var msgEl = document.getElementById("inq-msg");
+      var statusEl = document.getElementById("inquiry-status");
+      var copyMsgBtn = document.getElementById("copy-inquiry-btn");
+      var copyEmailBtn = document.getElementById("copy-email-btn");
+
+      function buildPayload() {
+        var topic = topicEl ? topicEl.value : "General Inquiry";
+        var org = orgEl ? orgEl.value.trim() : "";
+        var msg = msgEl ? msgEl.value.trim() : "";
+        var subject = "[Stravo] " + topic;
+        var lines = [];
+        if (org) lines.push("Organization / Site: " + org);
+        lines.push("Topic: " + topic);
+        lines.push("");
+        lines.push(msg || "(Add details here)");
+        return { subject: subject, body: lines.join("\n") };
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var p = buildPayload();
+          var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(p.subject) + "&body=" + encodeURIComponent(p.body);
+          window.location.href = href;
+          if (statusEl) statusEl.textContent = "Opening your email client addressed to " + EMAIL + ".";
+        });
+      }
+
+      function copyText(text, btn, idleLabel, statusMsg) {
+        var done = function () {
+          btn.textContent = "Copied";
+          btn.classList.add("copied");
+          if (statusEl && statusMsg) statusEl.textContent = statusMsg;
+          setTimeout(function () {
+            btn.textContent = idleLabel;
+            btn.classList.remove("copied");
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          done();
+        }
+      }
+
+      if (copyMsgBtn) {
+        copyMsgBtn.addEventListener("click", function () {
+          var p = buildPayload();
+          var full = "To: " + EMAIL + "\nSubject: " + p.subject + "\n\n" + p.body;
+          copyText(full, copyMsgBtn, "Copy formatted message", "Copied formatted inquiry for " + EMAIL + ".");
+        });
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", function () {
+          copyText(EMAIL, copyEmailBtn, "Copy", "Copied " + EMAIL + " to clipboard.");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
