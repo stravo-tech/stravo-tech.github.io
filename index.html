@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stravo — Software for demanding workflows</title>
-  <meta name="description" content="Stravo builds B2B software for engineering and business teams, designed for reliable operation under load, evolving requirements, and data protection.">
+  <meta name="description" content="Stravo builds B2B software with recoverable integrations, explicit business rules, and scoped access to data.">
   <meta name="theme-color" content="#f7f7f2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Stravo — Software for demanding workflows">
-  <meta property="og:description" content="B2B software for demanding workflows, designed for reliability, scale, and data protection.">
+  <meta property="og:description" content="B2B software with recoverable integrations, explicit business rules, and scoped access to data.">
   <meta property="og:url" content="https://stravo.dev/">
   <link rel="canonical" href="https://stravo.dev/">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
@@ -28,7 +28,7 @@
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Software for <span>demanding workflows.</span></h1>
-        <p class="hero-intro">Stravo builds B2B software for engineering and business teams. We design for reliable operation under load, evolving requirements, and data protection.</p>
+        <p class="hero-intro">Stravo builds B2B software for work that spans systems and teams. We connect existing tools and make it clear how work moves forward, how it recovers when interrupted, and what data it needs.</p>
         <a class="primary-link" href="#approach">How we build <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-art" aria-hidden="true">
@@ -40,16 +40,16 @@
       <h2 id="approach-title">Our approach</h2>
       <div class="principles">
         <article>
-          <h3>Reliability under load</h3>
-          <p>We design for predictable behavior as workloads grow, with clear failure handling and recovery.</p>
+          <h3>Integration and recovery</h3>
+          <p>We define what each system sends and receives through APIs or webhooks. For high-volume jobs, we design queues around the rate limits of connected systems, with checkpoints and retries that avoid duplicate writes.</p>
         </article>
         <article>
-          <h3>Room to adapt</h3>
-          <p>We design clear interfaces that fit existing tools and make workflows easier to extend as requirements change.</p>
+          <h3>Rules, approvals, and exceptions</h3>
+          <p>We model validation, approvals, and handoffs as explicit steps. A request with missing information can go back to the requester for correction, then resume at the right step with its history intact.</p>
         </article>
         <article>
-          <h3>Data protection by design</h3>
-          <p>We design workflows to use only the data they need and make it clear how that data is handled.</p>
+          <h3>Data access and retention</h3>
+          <p>We start with the minimum permissions each integration needs. We define which data crosses system boundaries, what needs to be stored, who can access it, and when it should be deleted.</p>
         </article>
       </div>
     </section>
